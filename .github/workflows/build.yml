@@ -1,0 +1,20 @@
+name: Build JARVIS APK
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    container:
+      image: kivy/buildozer:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar APK
+        run: |
+          buildozer -v android debug
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: JARVIS-Martin-APK
+          path: bin/*.apk
